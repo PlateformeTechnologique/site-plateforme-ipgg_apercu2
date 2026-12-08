@@ -1,0 +1,3 @@
+Aperçu du futur site de la plateforme technologique de l'IPGG.
+
+Double-cliquer sur index.html : le site s'ouvre dans le navigateur, depuis ce dossier. Rien n'est en ligne.
