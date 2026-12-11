@@ -24,6 +24,18 @@ if (sommaire) {
   $("summary", sommaire).addEventListener("click", e => { if (!etroit.matches) e.preventDefault(); });   // grand écran : toujours ouvert
 }
 
+/* « Sur cette page » : la partie qu'on est en train de lire est marquée. */
+const ici = $$(".cette-page a");
+if (ici.length) {
+  const cibles = ici.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+  const marquer = id => ici.forEach(a => a.classList.toggle("lu", a.hash.slice(1) === id));
+  /* la partie lue est la dernière dont le titre est passé au-dessus du tiers de l'écran */
+  const lire = () => { let id = cibles[0].id; for (const t of cibles) if (t.getBoundingClientRect().top < innerHeight / 3) id = t.id; marquer(id); };
+  let attente = 0;
+  addEventListener("scroll", () => { if (!attente) attente = requestAnimationFrame(() => { attente = 0; lire(); }); }, { passive: true });
+  lire();
+}
+
 /* « Copier la phrase » */
 $$("[data-copier]").forEach(b => { const txt = b.textContent; b.onclick = () => { const t = $(b.dataset.copier).textContent.replace(/[«»]/g, "").trim();
   try { navigator.clipboard.writeText(t); b.textContent = "Copiée"; } catch (_) { b.textContent = "Sélectionnez le texte"; } setTimeout(() => b.textContent = txt, 1800); }; });

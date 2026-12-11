@@ -1,0 +1,85 @@
+/* Style 2 : l'habillage des coupes (07/12/2026), validé par Audric sur Photolithographie. Les coupes du style 3 aux couleurs du style 2. Traits droits et nets (Audric : des bords qui
+   tremblent font « mal fait » pour de la microfabrication) ; la couleur seule change : bleu et vert en jus, mélangés là
+   où ils se recouvrent (multiply), jaune pour la seule lumière, lavis d'encre au lieu des hachures. */
+
+.coupe.gouache{margin:.4em 0 2.2em;max-width:420px}
+.coupe.gouache .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.coupe.gouache .cadre-anim{background:none;padding:0}
+.coupe.gouache svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* traits : l'encre du style 2, délavée */
+.gouache .s-trait{fill:none;stroke:rgba(28,35,64,.6);stroke-width:1.3;stroke-linejoin:miter}
+.gouache .s-trait.fin{stroke-width:1.2}
+.gouache .s-trait.leger{stroke:rgba(28,35,64,.32);stroke-width:1.1}
+.gouache .s-axe{stroke:rgba(28,35,64,.25);stroke-width:1;stroke-dasharray:14 4 3 4}
+.gouache .s-rot{fill:none;stroke:rgba(28,35,64,.45);stroke-width:1.3;stroke-dasharray:20 9}
+.gouache .s-rotp,.gouache .s-fleche{fill:rgba(28,35,64,.6)}
+
+/* matières : des jus de couleur qui se mélangent */
+.gouache svg [class^="s-"],.gouache svg [class*=" s-"]{mix-blend-mode:multiply}
+.gouache .s-res{fill:rgba(61,111,217,.2);stroke:rgba(61,111,217,.55);stroke-width:1.4}       /* résine : bleu en jus léger */
+.gouache .s-ins{fill:rgba(61,111,217,.62);stroke:rgba(40,80,180,.8);stroke-width:1.4}        /* résine insolée : le même bleu, chargé */
+.gouache .s-mas{fill:rgba(28,35,64,.82)}                                                     /* chrome : l'encre */
+.gouache .s-verre{fill:rgba(61,111,217,.08);stroke:rgba(28,35,64,.4);stroke-width:1.3}       /* verre : presque rien */
+.gouache .s-pdms{fill:rgba(63,191,143,.5);stroke:rgba(35,140,100,.7);stroke-width:1.4}       /* PDMS : le vert */
+.gouache .s-coulee{stroke:rgba(63,191,143,.8);stroke-width:3.4;stroke-linecap:round}
+.gouache .s-liquide{fill:rgba(63,191,143,.22);stroke:rgba(35,140,100,.5);stroke-width:1.2}   /* révélateur : vert léger */
+.gouache .s-outil{fill:rgba(28,35,64,.07);stroke:rgba(28,35,64,.55);stroke-width:1.4}
+.gouache .s-uv{stroke:#e3a812;stroke-width:2.8;stroke-dasharray:9 5;stroke-linecap:round;fill:none}   /* la lumière : le jaune */
+.gouache .s-uvp{fill:#e3a812}
+.gouache .s-faisceau{fill:rgba(243,197,60,.55);stroke:#e9b21c;stroke-width:1.2}
+/* les hachures du substrat deviennent un lavis d'encre */
+.gouache svg [fill="url(#hach)"],.gouache svg [fill="url(#hach-inv)"],.gouache svg [fill="url(#croise)"]{fill:rgba(28,35,64,.2)}
+
+/* légende et étapes : la lettre du style 2 */
+.gouache .pas{display:grid;gap:5px;margin-top:12px}
+.gouache .pas i{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--bleu,#3d6fd9) calc(var(--p,0)*100%),rgba(28,35,64,.12) 0)}
+.gouache .etape{margin:8px 0 0;font:400 15px/1.3 var(--f-titre,"Jost",sans-serif);color:var(--encre,#1c2340)}
+.gouache .etape span{color:var(--gris,#5a6174);margin-right:8px}
+.gouache .legende{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;padding:0;list-style:none;font:400 14px/1.35 var(--f-texte,sans-serif);color:var(--gris,#5a6174)}
+.gouache .legende li{display:flex;align-items:center;gap:7px}
+.gouache .legende svg.pastille{width:22px;height:11px;flex:none;overflow:visible}
+.gouache .legende .l-sub{display:inline-block;width:20px;height:8px;background:rgba(28,35,64,.2)}
+.gouache .rejouer{margin-top:10px;background:none;border:0;padding:4px 0;font:400 16px var(--f-titre,"Jost",sans-serif);color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--vert,#3fbf8f);text-decoration-thickness:2px;text-underline-offset:.24em}
+.gouache .rejouer[hidden]{display:none}
+.gouache.fixe .cadre-anim{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gouache.fixe .vue p{margin:4px 0 0;font:400 13px/1.3 var(--f-titre,"Jost",sans-serif)}
+
+/* sombre : le papier devient bleu nuit, le mélange passe en « screen » comme les peintures du style 2 */
+:root[data-theme="sombre"] .gouache svg [class^="s-"],:root[data-theme="sombre"] .gouache svg [class*=" s-"]{mix-blend-mode:screen}
+:root[data-theme="sombre"] .gouache .s-trait,:root[data-theme="sombre"] .gouache .s-outil{stroke:rgba(238,240,246,.5)}
+:root[data-theme="sombre"] .gouache .s-mas,:root[data-theme="sombre"] .gouache .s-rotp,:root[data-theme="sombre"] .gouache .s-fleche{fill:rgba(238,240,246,.75)}
+:root[data-theme="sombre"] .gouache svg [fill="url(#hach)"]{fill:rgba(238,240,246,.16)}
+:root[data-theme="sombre"] .gouache .s-axe,:root[data-theme="sombre"] .gouache .s-rot{stroke:rgba(238,240,246,.35)}
+:root[data-theme="sombre"] .gouache .pas i{background:linear-gradient(90deg,var(--bleu) calc(var(--p,0)*100%),rgba(238,240,246,.15) 0)}
+:root[data-theme="sombre"] .gouache .s-res{fill:rgba(140,170,240,.16);stroke:rgba(140,170,240,.55)}
+:root[data-theme="sombre"] .gouache .s-ins{fill:rgba(120,160,255,.8);stroke:rgba(170,195,255,.9)}
+:root[data-theme="sombre"] .gouache .s-pdms{fill:rgba(63,191,143,.6);stroke:rgba(110,220,175,.8)}
+:root[data-theme="sombre"] .gouache .s-uv,:root[data-theme="sombre"] .gouache .s-faisceau{stroke:#f3c53c}
+:root[data-theme="sombre"] .gouache .s-uvp{fill:#f3c53c}
+.gouache svg .s-uv,.gouache svg .s-uvp,.gouache svg .s-faisceau{mix-blend-mode:normal !important}
+
+/* les autres matières des scènes, dans la même gamme : encre pour les métaux, bleu et vert pour le reste,
+   jaune pour ce qui apporte de l'énergie (lumière, laser, chaleur, plasma) */
+.gouache .s-plast{fill:rgba(52,150,180,.38);stroke:rgba(30,110,140,.7);stroke-width:1.3}     /* thermoplastique : le mélange bleu-vert */
+.gouache .s-or{fill:rgba(28,35,64,.48);stroke:rgba(28,35,64,.7);stroke-width:1.2}           /* or : métal dense */
+.gouache .s-metal{fill:rgba(28,35,64,.22);stroke:rgba(28,35,64,.6);stroke-width:1.2}        /* cible, creuset */
+.gouache .s-laiton{fill:rgba(28,35,64,.12);stroke:rgba(28,35,64,.6);stroke-width:1.3}       /* laiton */
+.gouache .s-cellule{fill:rgba(61,111,217,.3);stroke:rgba(40,80,180,.7);stroke-width:1.2}
+.gouache .s-proteine{fill:rgba(63,191,143,.55);stroke:rgba(35,140,100,.75);stroke-width:1.2}
+.gouache .s-plasma{fill:rgba(243,197,60,.32);stroke:none}
+.gouache .s-laser{stroke:#e3a812;stroke-width:2.2;fill:none}
+.gouache .s-chaleur{stroke:#e3a812;stroke-width:1.8;fill:none}
+.gouache .s-atome{fill:rgba(28,35,64,.7)}
+.gouache svg [fill="url(#points)"]{fill:rgba(28,35,64,.18)}
+.gouache svg .s-plasma,.gouache svg .s-laser,.gouache svg .s-chaleur{mix-blend-mode:normal !important}
+:root[data-theme="sombre"] .gouache .s-or{fill:rgba(238,240,246,.6);stroke:rgba(238,240,246,.8)}
+:root[data-theme="sombre"] .gouache .s-metal{fill:rgba(238,240,246,.28);stroke:rgba(238,240,246,.6)}
+:root[data-theme="sombre"] .gouache .s-laiton{fill:rgba(238,240,246,.16);stroke:rgba(238,240,246,.6)}
+:root[data-theme="sombre"] .gouache .s-atome{fill:rgba(238,240,246,.8)}
+:root[data-theme="sombre"] .gouache .s-plast{fill:rgba(70,180,210,.45);stroke:rgba(120,210,230,.8)}
+:root[data-theme="sombre"] .gouache .s-cellule{fill:rgba(120,160,255,.45);stroke:rgba(170,195,255,.85)}
+:root[data-theme="sombre"] .gouache .s-verre{fill:rgba(140,170,240,.1);stroke:rgba(238,240,246,.5)}
+:root[data-theme="sombre"] .gouache .s-liquide{fill:rgba(63,191,143,.25);stroke:rgba(110,220,175,.6)}
+:root[data-theme="sombre"] .gouache svg [fill="url(#points)"]{fill:rgba(238,240,246,.18)}
+:root[data-theme="sombre"] .gouache .s-laser,:root[data-theme="sombre"] .gouache .s-chaleur{stroke:#f3c53c}

@@ -1,8 +1,15 @@
+/* Polices hébergées dans le site (licence OFL), plus aucun appel à Google Fonts. */
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
 /* ============================================================
-   Site de la plateforme technologique de l'IPGG : feuille de style unique.
-   Direction « Atlas » : titres Newsreader, texte Manrope, couleurs d'accent de la charte IPGG.
-   Trois styles : sombre (fond marine, par défaut), clair (section « MODE CLAIR ») et contraste (section « STYLE
-   CONTRASTE », inspiré du site de NVIDIA). Voir DOSSIER-TECHNIQUE.md.
+   Site de la plateforme technologique de l'IPGG : feuille de style du style 1.
+   Titres et texte en Manrope (titres en gras serré), couleurs d'accent de la charte IPGG.
+   Deux modes : sombre (fond marine, par défaut) et clair (section « MODE CLAIR »). Voir DOSSIER-TECHNIQUE.md.
+   Peu de boîtes : les cartes sont réservées aux pôles (une photo, un nom). Les étapes, les formules, les missions
+   et l'équipe sont des listes séparées par des filets.
    ============================================================ */
 
 /* ---------- JETONS : toutes les couleurs et mesures du site ---------- */
@@ -13,24 +20,23 @@
   --fg:#f4efe5; --muted:#a6b2c3; --line:rgba(244,239,229,.14);
   --p-orange:#ffa700; --p-corail:#f37b53; --p-rouge:#be1e2d; --p-vert:#37c088; --p-sable:#e9e1d1; /* charte IPGG */
   --p-bleu:#4a9ff0;   /* hors charte : la teinte du logo de l'IPGG (208°), portée à l'intensité des trois autres */
-  /* Rotation : les couleurs que prennent tour à tour les pastilles numérotées, les chiffres, les numéros d'étape, les cartes en
-     éventail et les avatars. Depuis le 17/11/2026 une seule couleur à la fois, celle de l'accent. Pour revenir aux quatre teintes
-     de la charte : --r1:var(--p-orange); --r2:var(--p-corail); --r3:var(--p-vert); --r4:var(--p-sable); */
-  --r1:var(--accent); --r2:var(--accent); --r3:var(--accent); --r4:var(--accent);
-  /* Les cartes de prestations en éventail, elles, gardent les quatre teintes de la charte IPGG (rétabli le 18/11/2026, à la demande d'Audric). */
+  /* Les quatre teintes de la charte marquent les façons de travailler (un filet de couleur par formule). Tout le reste
+     (numéros, liens, onglet actif, gouttes) prend la seule couleur d'accent. */
   --k1:var(--p-orange); --k2:var(--p-corail); --k3:var(--p-vert); --k4:var(--p-sable);
   --accent:var(--p-vert); --accent-t:var(--accent); --accent-d:var(--accent); --accent-ink:#0c1a2c;   /* --accent-t : l'accent quand il colore du petit texte ; --accent-d : un grand titre */
-  --f-title:"Newsreader",Georgia,serif; --f-body:"Manrope",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --f-title:"Manrope",system-ui,sans-serif; --w-title:700; --w-title-s:650; --f-body:"Manrope",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
   --radius:10px; --radius-s:6px; --radius-g:16px;   /* rayon selon le rôle : cartes et images, champs et boutons, grands cadres */
+  /* Échelle du texte : huit tailles, pas une de plus. Petit (légendes), secondaire, courant, chapô ; puis les titres. */
+  --t-s:13.5px; --t-m:15px; --t0:17px; --t-chapo:clamp(18px,1.5vw,20px);
+  --h3:21px; --h2b:clamp(23px,2.2vw,30px); --h2:clamp(28px,3.6vw,46px); --h1:clamp(32px,3.6vw,48px);
   /* couleurs des schémas animés (lues par site.js) */
   --c-fg:var(--fg); --c-muted:var(--muted); --c-bg:var(--tile-bg);
   --c-wall:rgba(244,239,229,.55); --c-fluid:rgba(244,239,229,.05); --c-drop:var(--accent); --c-glow:var(--accent); --c-uv:#b28dff;
   --c-brass:#ffa700; --c-halo:.45; --c-a:var(--p-sable); --c-b:var(--accent); --c-cell1:var(--accent); --c-cell2:var(--p-sable);   /* deux teintes dans les schémas : l'accent et un neutre */
-  /* fonds composés : dégradé des schémas, barre du haut une fois la page défilée, onglets collants, voile des tuiles */
-  --grad-a:#1b3556; --grad-b:#0f2034; --grad-c:#0a1626; --nav-bg:#0c1a2c; --sous-bg:#0b1b34; --tile-fade:rgba(10,22,38,.92); --note-bg:rgba(11,27,52,.6);
+  --nav-bg:#0c1a2c; --sous-bg:#0b1b34;   /* barre du haut une fois la page défilée, onglets collants */
 }
-/* L'accent est vert par défaut. Le visiteur peut passer au jaune, à l'orange ou au bleu (pastilles « Couleur du site ») :
-   seuls les menus, les boutons, les liens et les gouttes changent. */
+/* L'accent est vert par défaut. Le mode clair propose aussi le bleu (pastilles « Couleur du site ») :
+   seuls les menus, les boutons, les liens et les gouttes changent. Le jaune et l'orange restent sous la main. */
 [data-ton="jaune"]{--accent:var(--p-orange)}
 [data-ton="orange"]{--accent:var(--p-corail)}
 [data-ton="bleu"]{--accent:var(--p-bleu)}
@@ -38,29 +44,38 @@
 /* ---------- BASE ---------- */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-ligatures:none}   /* pas de lettres liées (fl, fi) */
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:var(--t0);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-ligatures:none}   /* pas de lettres liées (fl, fi) */
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 img,canvas,video{display:block;max-width:100%}
+:where(img[width][height]){height:auto}   /* width et height des photos servent au ratio avant chargement ; la mise en page reste celle du CSS */
+.sr-seul{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
-h1,h2,h3,h4{font-family:var(--f-title);letter-spacing:-.015em;font-weight:400;margin:0;line-height:1.05}
-.label{font-size:14px;color:var(--muted);font-weight:500}
+h1,h2,h3,h4{font-family:var(--f-title);letter-spacing:-.025em;font-weight:var(--w-title);margin:0;line-height:1.1}
+h1{letter-spacing:-.032em;line-height:1.04}
+h3,h4{letter-spacing:-.015em;font-weight:var(--w-title-s)}
+h3{font-size:var(--h3)}
+.label{font-size:var(--t-s);color:var(--muted);font-weight:500}
 main{overflow-x:clip}
 section{position:relative;scroll-margin-top:calc(var(--nav-h) + 8px)}
 [id]{scroll-margin-top:calc(var(--nav-h) + 70px)}
 .sec{padding:clamp(64px,9vw,128px) 0}
 .sec.serre{padding-top:0}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(28px,4vw,52px);flex-wrap:wrap}
-.sec-head h2{font-size:clamp(34px,5vw,64px);max-width:16ch;margin-top:8px}
+.sec-head h2{font-size:var(--h2);max-width:16ch}
 .sec-head p{max-width:46ch;color:var(--muted);margin:0}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font-size:14.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font-size:var(--t-m);font-weight:600;letter-spacing:.01em;white-space:nowrap;
   border:1.5px solid currentColor;border-radius:var(--radius-s);transition:.25s var(--ease)}
 .btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .btn.solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn.solid:hover{filter:brightness(1.08);background:var(--accent);color:var(--accent-ink)}
-.arrow{width:16px;height:16px;flex-shrink:0}
+.btn.petit{font-size:var(--t-s);padding:7px 14px}
 .boutons{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+/* des liens à la suite, sans cadre : la fin d'un bloc de l'accueil, la fin d'une page */
+.renvois,.appel{display:flex;flex-wrap:wrap;gap:10px 40px;margin:28px 0 0}
+.renvois a,.appel a{color:var(--accent-t);border-bottom:1px solid color-mix(in srgb,var(--accent) 50%,transparent);transition:border-color .2s}
+.renvois a:hover,.appel a:hover{border-color:var(--accent)}
 
 /* ---------- EN-TÊTE ET MÉGA-MENU ---------- */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
@@ -71,14 +86,16 @@ section{position:relative;scroll-margin-top:calc(var(--nav-h) + 8px)}
 .brand .l-clair{display:none}   /* le logo en couleur ne sert qu'au mode clair */
 .brand .t2{padding-left:12px;border-left:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.25}
 .menu{display:flex;gap:4px;list-style:none;margin:0 auto 0 12px;padding:0}
-.menu > li > a{display:block;padding:10px;font-weight:600;font-size:15px;letter-spacing:.01em;white-space:nowrap;opacity:.86;transition:opacity .2s;position:relative}
+.menu > li > a{display:block;padding:10px;font-weight:600;font-size:var(--t-m);letter-spacing:.01em;white-space:nowrap;opacity:.86;transition:opacity .2s;position:relative}
 .menu > li > a:hover,.menu > li.open > a,.menu > li.ici > a{opacity:1}
 .menu > li > a::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .menu > li.open > a::after,.menu > li > a:hover::after,.menu > li.ici > a::after{transform:scaleX(1)}
 /* un autre panneau est ouvert : la rubrique où l'on est reste marquée, en gris */
 .nav.has-open .menu > li.ici:not(.open) > a:not(:hover)::after{background:var(--muted);opacity:.55}
 .nav-cta{display:flex;gap:8px;align-items:center}
-.nav-cta .btn{padding:10px 16px;font-size:13.5px}
+.nav-cta .btn{padding:10px 16px;font-size:var(--t-s)}
+.nav-cta .lien-cta{font-weight:600;font-size:var(--t-s);padding:10px 4px;color:inherit}
+.nav-cta .lien-cta:hover,.nav-cta .lien-cta:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
 .burger{display:none;width:44px;height:44px;margin-left:auto;flex-shrink:0}
 .burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:.3s}
 .nav.solid,.nav.has-open{background:var(--nav-bg);border-color:var(--line)}   /* fond plein : pas de verre dépoli */
@@ -90,249 +107,249 @@ section{position:relative;scroll-margin-top:calc(var(--nav-h) + 8px)}
 .mega-panel{display:none;grid-template-columns:1.1fr 2.2fr 1.3fr;gap:48px;padding:40px 0 48px}
 .mega-panel.on{display:grid;animation:fadeup .45s var(--ease)}
 @keyframes fadeup{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.mega-intro h3{font-size:34px;margin:10px 0 12px}
-.mega-intro p{color:var(--muted);margin:0;font-size:15px}
+.mega-intro h3{font-size:var(--h2b);margin:10px 0 12px}
+.mega-intro p{color:var(--muted);margin:0;font-size:var(--t-m)}
 .mega-links{display:grid;grid-template-columns:1fr 1fr;gap:4px 36px;align-content:start}
-.mega-links a{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500;transition:padding .25s var(--ease),color .2s}
-.mega-links a small{display:block;color:var(--muted);font-weight:400;font-size:13px}
-.mega-links a:hover,.mega-links a[aria-current]{padding-left:10px;color:var(--accent-t)}
+.mega-links a{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500;transition:color .2s}
+.mega-links a small{display:block;color:var(--muted);font-weight:400;font-size:var(--t-s)}
+.mega-links a:hover,.mega-links a[aria-current]{color:var(--accent-t)}
 .mega-feat{position:relative;border-radius:var(--radius);overflow:hidden;min-height:200px;background:var(--tile-bg);display:flex;align-items:end;border:1px solid var(--line)}
 .mega-feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mega-feat .cap{position:relative;padding:44px 18px 18px;font-weight:600;font-size:15px;width:100%;color:#fff;background:linear-gradient(transparent,rgba(6,12,24,.86) 72%)}
+.mega-feat .cap{position:relative;padding:44px 18px 18px;font-weight:600;font-size:var(--t-m);width:100%;color:#fff;background:linear-gradient(transparent,rgba(6,12,24,.86) 72%)}
 .mega-feat.info{align-items:stretch;padding:22px}
 .mega-feat.info dl,.pratique{margin:0;width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.mega-feat.info dt,.pratique dt{font-size:13px;color:var(--muted)}
-.mega-feat.info dd,.pratique dd{margin:4px 0 0;font-weight:600;font-size:15px}
+.mega-feat.info dt,.pratique dt{font-size:var(--t-s);color:var(--muted)}
+.mega-feat.info dd,.pratique dd{margin:4px 0 0;font-weight:600;font-size:var(--t-m)}
 .mega-feat.info a{color:inherit;border:0}
+.prose > .pratique{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;max-width:62ch;margin-bottom:1.4em}
 
 .mobile{position:fixed;inset:var(--nav-h) 0 0 0;background:var(--panel);z-index:49;overflow:auto;padding:12px var(--gutter) 120px;transform:translateY(-110%);transition:transform .45s var(--ease);visibility:hidden}
 .mobile.on{transform:none;visibility:visible}
 .mobile details{border-bottom:1px solid var(--line)}
-.mobile summary{list-style:none;padding:18px 0;font-family:var(--f-title);font-size:26px;display:flex;justify-content:space-between;cursor:pointer}
+.mobile summary{list-style:none;padding:18px 0;font-family:var(--f-title);font-weight:var(--w-title-s);letter-spacing:-.015em;font-size:var(--h3);display:flex;justify-content:space-between;cursor:pointer}
 .mobile summary::-webkit-details-marker{display:none}
 .mobile summary::after{content:"+";color:var(--muted)}
 .mobile details[open] summary::after{content:"−"}
 .mobile details a{display:block;padding:9px 0 9px 4px;color:var(--muted)}
 .mobile details div{padding-bottom:16px}
 .mobile details a[aria-current],.mobile > a.direct[aria-current]{color:var(--accent-t);font-weight:600}   /* la page où l'on est */
-.mobile > a.direct{display:block;padding:18px 0;font-family:var(--f-title);font-size:26px;border-bottom:1px solid var(--line)}
+.mobile > a.direct{display:block;padding:18px 0;font-family:var(--f-title);font-weight:var(--w-title-s);letter-spacing:-.015em;font-size:var(--h3);border-bottom:1px solid var(--line)}
 
-/* ---------- ACCUEIL : HÉROS ---------- */
+/* ---------- ACCUEIL ----------
+   Quatre blocs, chacun avec sa mise en page : le titre ; les six pôles (liste et photo) ;
+   les façons de venir travailler (quatre colonnes) ; l'équipe (photo et noms), puis l'adresse sur la photo de Paris. */
 /* titre à gauche, texte et boutons à droite, en bas : pas de bandeau centré */
-.hero{padding:150px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,88px);align-items:end}
-.hero h1{font-size:clamp(44px,6.4vw,100px)}
+.hero{padding:118px 0 clamp(36px,4vw,56px)}   /* le titre à gauche, une photo à droite, comme les pages intérieures */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,5vw,84px);align-items:center}
+.hero h1{font-size:clamp(36px,4.3vw,62px)}
+.hero-photo{margin:0}
+.hero-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:38% 50%;border-radius:var(--radius-g)}
 .hero h1 em,.page-head h1 em,.paris h2 em{font-style:normal}   /* plus de mot du titre en italique coloré */
-.hero .lead{font-size:clamp(17px,1.5vw,20px);max-width:46ch;color:var(--muted);margin:0 0 26px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .stage{position:relative;height:clamp(260px,44vh,480px);margin:56px var(--gutter) 0;border-radius:var(--radius-g);overflow:hidden;
-  background:var(--tile-bg);border:1px solid var(--line)}
-.hero canvas{width:100%;height:100%}
+.hero .lead{font-size:var(--t-chapo);max-width:54ch;color:var(--muted);margin:20px 0 24px}
+.hero .ctas{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center}
+.hero .renvois{margin:0}
 
-/* ---------- ACCUEIL : TUILES ANIMÉES ---------- */
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:310px;gap:14px}
-.tile{position:relative;display:block;margin:0;overflow:hidden;background:var(--tile-bg);border-radius:var(--radius);border:1px solid var(--line);isolation:isolate;transition:border-color .3s}
-.tile:hover{border-color:var(--accent)}
-.tile canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s var(--ease)}
-.tile .cv{position:absolute;inset:0 0 136px 0}   /* le schéma en haut, la légende en bas : le texte ne recouvre jamais le dessin */
-.tile:first-child .cv{inset:0}
-.tile:first-child{grid-column:span 2;grid-row:span 2}
-.tile:nth-child(n+4){grid-column:span 2}
-.tile:nth-child(n+6){grid-column:span 1}   /* sept tuiles : une grande, deux petites, deux larges, deux petites */
-.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 52%,var(--tile-fade));z-index:1}
-.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:20px;z-index:2}
-.tile .n,.pastille{display:inline-block;padding:3px 10px;border-radius:999px;color:var(--accent-ink);font-weight:700;font-size:12px;letter-spacing:.06em;background:var(--r4)}
-.tile:nth-child(4n+1) .n{background:var(--r1)} .tile:nth-child(4n+2) .n{background:var(--r2)} .tile:nth-child(4n+3) .n{background:var(--r3)}
-.tile h3{font-size:24px;margin:8px 0 4px}
-.tile:first-child h3{font-size:44px}
-.tile p{margin:0;font-size:14px;color:var(--muted);max-width:36ch}
+/* les six pôles : la liste à gauche, à droite la photo du pôle survolé */
+.poles{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:start}
+.poles-liste{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.poles-liste a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4px 28px;align-items:baseline;padding:19px 0 21px;border-top:1px solid var(--line)}
+.poles-liste img{display:none}
+.poles-liste .nom{grid-row:span 2;font-family:var(--f-title);font-weight:var(--w-title-s);font-size:clamp(21px,1.9vw,26px);line-height:1.15;letter-spacing:-.02em;transition:color .2s}
+.poles-liste .quoi{color:var(--muted);font-size:var(--t-m);line-height:1.5}
+.poles-liste .combien{grid-column:2;font-size:var(--t-s);color:var(--muted)}
+.poles-liste a:hover .nom,.poles-liste a:focus-visible .nom{color:var(--accent-t)}
+.poles-vue{position:sticky;top:calc(var(--nav-h) + 24px);aspect-ratio:1/1}
+.poles-vue figure{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;gap:8px;opacity:0;transition:opacity .3s}
+.poles-vue figure.on{opacity:1}
+.poles-vue img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:var(--radius);background:var(--tile-bg)}
+.poles-vue figcaption{font-size:var(--t-s);color:var(--muted)}
 
-/* ---------- CHIFFRES ---------- */
-.stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
-.stat{padding:28px 20px 6px 0}
-.stat b,.faits b{display:block;font-family:var(--f-title);font-weight:400;line-height:1;letter-spacing:-.015em}
-.stat b{font-size:clamp(40px,5vw,72px)}
-.stat b sup,.faits b sup{font-size:.4em;vertical-align:top;margin-left:3px}
-.stat span{display:block;color:var(--muted);font-size:14.5px;margin-top:10px;max-width:22ch}
-.stat b{color:var(--r4)} .stat:nth-child(1) b{color:var(--r1)} .stat:nth-child(2) b{color:var(--r2)} .stat:nth-child(3) b{color:var(--r3)}
-.faits{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin:6px 0 1.2em}
-.faits:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}
-.faits > div{padding:18px 0 16px;border-top:1px solid var(--line)}
-.faits b{font-size:38px}
-.faits span{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+/* l'équipe sur l'accueil : la photo à gauche, les noms à droite */
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.duo .figure{margin:0}
+.duo .figure img{aspect-ratio:4/5;object-position:58% 50%}
+.duo h2{font-size:var(--h2)}
+.duo .lead{color:var(--muted);max-width:46ch;margin:18px 0 26px}
+.duo .team{grid-template-columns:1fr 1fr}
 
-/* ---------- CASCADE DE CARTES (prestations) ---------- */
-.cascade-sec{overflow:hidden}
-.cascade{position:relative;height:440px;perspective:1600px;touch-action:pan-y;user-select:none;cursor:grab;margin:0 calc(var(--gutter) * -1)}
-.cascade.drag{cursor:grabbing}
-.card{position:absolute;left:50%;top:10px;width:min(330px,74vw);height:400px;margin-left:calc(min(330px,74vw) / -2);
-  border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);will-change:transform,opacity;overflow:hidden;--cc:var(--k4)}
-.card:nth-child(4n+1){--cc:var(--k1)} .card:nth-child(4n+2){--cc:var(--k2)} .card:nth-child(4n+3){--cc:var(--k3)}
-.card .k{font-size:13px;color:var(--muted)}
-.card h3{font-size:32px;margin:auto 0 12px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.card .glyph{position:absolute;right:20px;top:46px;width:176px;height:176px;opacity:.42;color:var(--cc);transition:opacity .35s}
-.card.is-center .glyph{opacity:.9}
-.card.is-center{border-color:var(--cc)}
-.card > *{transition:opacity .35s}
-.card:not(.is-center) > *:not(.glyph){opacity:.28}
-.cascade-ui{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:26px;flex-wrap:wrap}
-.cascade-ui .dots{display:flex;gap:6px}
-.cascade-ui .dots button{width:26px;height:4px;background:var(--line);border-radius:2px;transition:.3s}
-.cascade-ui .dots button.on{background:var(--accent);width:44px}
-.cascade-ui .arrows{display:flex;gap:8px}
-.cascade-ui .arrows button{width:48px;height:48px;border:1.5px solid var(--line);border-radius:var(--radius-s);display:grid;place-items:center;transition:.2s}
-.cascade-ui .arrows button:hover{border-color:var(--fg)}
-.detail{margin-top:36px;padding-top:30px;border-top:1px solid var(--line);min-height:170px}
-.detail-item{display:grid;grid-template-columns:1fr 1.4fr auto;gap:40px;align-items:start;animation:fadeup .4s var(--ease)}
-.detail-item[hidden]{display:none}
-.detail h4{font-size:28px;margin:8px 0 0}
-.detail p{margin:0;color:var(--muted)}
-.detail ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
-.detail .actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.detail .actions .btn{justify-content:center}
-
-/* ---------- ÉTAPES ---------- */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s;margin:0 0 1.2em}
-.step{padding:30px 28px 34px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);position:relative}
-.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--f-title);font-style:italic;font-size:64px;line-height:1;display:block;margin-bottom:26px;color:var(--r4)}
-.step:nth-child(4n+1)::before{color:var(--r1)} .step:nth-child(4n+2)::before{color:var(--r2)} .step:nth-child(4n+3)::before{color:var(--r3)}
-.step h3{font-size:26px;margin-bottom:10px}
-.step p{margin:0;color:var(--muted);font-size:15.5px}
-code{white-space:nowrap;font-family:var(--f-mono);font-size:.82em;color:var(--fg)}
-
-/* ---------- ONGLETS ET SALLES ---------- */
-/* onglets : du texte, souligné quand il est actif (plus de gélules) */
-.tabs{display:flex;flex-wrap:wrap;margin-bottom:26px;border-bottom:1px solid var(--line)}
-.tabs button,.sous-nav a{padding:12px 16px;font-weight:600;font-size:14.5px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s;white-space:nowrap}
-.tabs button:hover,.sous-nav a:hover{color:var(--fg)}
-.tabs button[aria-selected="true"],.sous-nav a[aria-current]{color:var(--fg);border-bottom-color:var(--accent)}
-.room{display:none;grid-template-columns:.9fr 1.5fr .9fr;gap:48px}
-.room.on{display:grid;animation:fadeup .4s var(--ease)}
-.room h3{font-size:clamp(30px,3.2vw,44px)}
-.room > div > p{color:var(--muted);margin:0 0 20px}
-/* étiquettes d'un pôle : du texte simple, une par ligne */
-.meta{margin:14px 0 16px;font-size:13.5px;line-height:1.5;color:var(--muted)}
-.meta span{display:block}
-.eq{list-style:none;margin:0 0 1.2em;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-content:start}
-.eq li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;margin:0}
-.eq li small{color:var(--muted);font-size:12.5px;letter-spacing:.03em;text-align:right}
-.note{margin-top:18px;font-size:13px;color:var(--muted)}
-/* images : coins selon le rôle, légende dessous en texte simple (plus de pastille posée sur la photo) */
-.room-media,.figure{margin:0}
-.room-media img,.room-media video,.figure img,.figure video{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius);background:var(--tile-bg)}
-.room-media img,.room-media video{aspect-ratio:4/5}
-.room-media figcaption,.figure figcaption{margin-top:8px;font-size:13.5px;color:var(--muted)}
-.figure{margin:6px 0 1.4em}
-.scene-fig{margin:0}
-.scene-fig .cadre{height:clamp(240px,36vw,400px);border-radius:var(--radius-g);overflow:hidden;border:1px solid var(--line);background:var(--tile-bg)}
-.scene-fig canvas{width:100%;height:100%}
-.scene-fig figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
-.scene-fig figcaption b{color:var(--fg);font-weight:600}
-
-/* ---------- GALERIE ---------- */
-.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,26vw,380px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 18px;scrollbar-width:none;cursor:grab}
-.gallery::-webkit-scrollbar{display:none}
-.gallery figure{margin:0;scroll-snap-align:start}
-.gallery .ph{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:var(--tile-bg);border:1px solid var(--line)}
-.gallery figure:nth-child(3n+2) .ph{aspect-ratio:1/1;margin-top:60px}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.gallery figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
-.gallery figcaption b{display:block;color:var(--fg);font-weight:600;font-size:15.5px}
-
-/* ---------- ÉQUIPE ---------- */
-.team-photo{margin:0 0 22px}
-.team-photo img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:50% 30%;border-radius:var(--radius-g)}
-.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:0 0 1.2em}
-.person{padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);display:block}
-a.person{transition:border-color .25s}
-a.person:hover{border-color:var(--accent)}
-.person:target{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.person b{display:block;font-weight:600;line-height:1.25}
-.person span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
-.team.grand{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.team.grand .person{align-items:flex-start;padding:24px}
-.team.grand .person b{font-family:var(--f-title);font-weight:400;font-size:23px}
-.team.grand .person em{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}
-.team.grand .person span{color:var(--fg)}
-
-/* ---------- CITATION, PARIS ---------- */
-.cite{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:start}
-.cite h2{font-size:clamp(30px,3.6vw,48px);margin-top:10px}
-blockquote.phrase{margin:0;font-family:var(--f-title);font-style:italic;font-size:clamp(21px,2.2vw,30px);line-height:1.28}
 .paris{position:relative;min-height:62vh;display:flex;align-items:end;overflow:hidden;margin-top:20px}
 .paris img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .paris::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,transparent 30%,transparent 45%,rgba(0,0,0,.75) 100%)}
 .paris .wrap{position:relative;z-index:1;padding-bottom:56px;width:100%;color:#fff}
-.paris h2{font-size:clamp(36px,5vw,72px);max-width:14ch}
+.paris h2{font-size:var(--h2);max-width:14ch}
 .paris p{color:rgba(255,255,255,.82);max-width:46ch;margin:14px 0 0}
 .paris .boutons{margin-top:24px}
 
+/* ---------- LISTES : formules, étapes, équipe, chiffres ---------- */
+/* les façons de travailler : une ligne par formule, sous un filet à sa couleur (les quatre teintes de la charte) */
+.formules{margin:6px 0 1.4em}
+.formules article{--cc:var(--k4);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:10px 48px;padding:22px 0 30px;border-top:2px solid var(--cc)}
+.formules article:nth-child(4n+1){--cc:var(--k1)} .formules article:nth-child(4n+2){--cc:var(--k2)} .formules article:nth-child(4n+3){--cc:var(--k3)}
+.formules h3{font-size:clamp(24px,2.3vw,30px)}
+.formules h3 a{transition:color .2s}
+.formules h3 a:hover{color:var(--accent-t)}
+.formules p{margin:0;max-width:62ch}
+.formules .accroche{color:var(--muted);font-size:var(--t-m);margin-top:10px}
+.formules ul{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:var(--t-m)}
+.formules li{margin:.25em 0}
+/* la version courte : quatre colonnes, le nom et une phrase */
+.formules.courte{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px 32px}
+.formules.courte article{display:block;position:relative;padding:18px 0 0}
+.bloc .formules.courte{grid-template-columns:1fr 1fr}
+.formules.courte h3{font-size:var(--h3);margin-bottom:8px}
+.formules.courte h3 a::after{content:"";position:absolute;inset:0}   /* toute la colonne se clique */
+.formules.courte p{color:var(--muted);font-size:var(--t-m)}
+.formules.courte article:hover h3{color:var(--accent-t)}
+
+/* les étapes : une vraie suite, numérotée, une ligne par étape */
+.steps{counter-reset:s;margin:0 0 1.4em;border-bottom:1px solid var(--line);max-width:1040px}
+.step{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,.8fr) minmax(0,1.6fr);gap:6px 24px;align-items:baseline;padding:20px 0 22px;border-top:1px solid var(--line)}
+.step::before{content:counter(s);font-family:var(--f-title);font-weight:var(--w-title);font-size:var(--h3);line-height:1.08;color:var(--accent-t)}
+.step p{margin:0;color:var(--muted);font-size:var(--t-m)}
+code{white-space:nowrap;font-family:var(--f-mono);font-size:.82em;color:var(--fg)}
+
+/* l'équipe : des noms, sans boîte */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 40px;margin:0 0 1.2em}
+.person{display:block;padding:13px 0 14px;border-top:1px solid var(--line)}
+.person b{display:block;font-weight:600;line-height:1.3;transition:color .2s}
+.person span{display:block;font-size:var(--t-s);color:var(--muted);line-height:1.4;margin-top:2px}
+a.person:hover b,.person:target b{color:var(--accent-t)}
+.team.grand{grid-template-columns:1fr;max-width:1040px;border-bottom:1px solid var(--line)}
+.team.grand .person{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:4px 48px;padding:20px 0 22px}
+.team.grand .person b{grid-row:span 2;font-family:var(--f-title);font-weight:var(--w-title-s);letter-spacing:-.015em;font-size:var(--h3);line-height:1.15}
+.team.grand .person span{color:var(--fg);font-size:var(--t0);margin:0}
+.team.grand .person em{font-style:normal;font-size:var(--t-m);color:var(--muted);line-height:1.5}
+
+/* les chiffres d'une page : une valeur et ce qu'elle mesure, sur une ligne ; pas de rangée de grands nombres */
+.faits{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:6px 0 1.2em;max-width:860px}
+.faits > div{display:flex;align-items:baseline;gap:16px;padding:12px 0 13px;border-top:1px solid var(--line)}
+.faits b{flex:none;min-width:3.6em;font-family:var(--f-title);font-weight:var(--w-title);font-size:var(--h3);line-height:1.1;letter-spacing:-.015em;white-space:nowrap}
+.faits b sup{font-size:.55em;vertical-align:.45em;margin-left:3px}
+.faits span{color:var(--muted);font-size:var(--t-m)}
+
+/* ---------- ÉQUIPEMENTS, IMAGES, SCHÉMAS ---------- */
+/* étiquettes d'un pôle : du texte simple, une par ligne */
+.meta{margin:0 0 16px;font-size:var(--t-s);line-height:1.5;color:var(--muted)}
+.meta span{display:block}
+/* liste de définitions : un nom à gauche, sa description à droite, entre des filets */
+.defs{margin:6px 0 1.4em;border-bottom:1px solid var(--line)}
+.defs > div{display:grid;grid-template-columns:minmax(0,14.5rem) minmax(0,1fr);gap:2px 28px;padding:13px 0 14px;border-top:1px solid var(--line)}
+.defs dt{font-weight:600}
+.defs dd{margin:0}
+.eq{list-style:none;margin:0 0 1.2em;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-content:start}
+.eq li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:var(--t-m);margin:0}
+.eq li small{color:var(--muted);font-size:var(--t-s);text-align:right}
+/* images : coins selon le rôle, légende dessous en texte simple */
+.figure{margin:6px 0 1.4em}
+.bloc .figure{max-width:440px}   /* une photo de section reste à l'échelle du texte qu'elle accompagne */
+.figure img,.figure video{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius);background:var(--tile-bg)}
+.figure figcaption,.scene-fig figcaption{margin-top:8px;font-size:var(--t-s);color:var(--muted)}
+.scene-fig{margin:6px 0 1.4em}
+.scene-fig .cadre{height:clamp(240px,36vw,400px);border-radius:var(--radius-g);overflow:hidden;border:1px solid var(--line);background:var(--tile-bg)}
+.scene-fig canvas{width:100%;height:100%}
+.bloc .scene-fig .cadre{height:clamp(220px,26vw,320px)}
+/* rangée de petits schémas : deux ou trois côte à côte, un par ligne sur téléphone */
+.scenes-rang{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:6px 0 1.6em}
+.scenes-rang figure{margin:0}
+.scenes-rang figure:only-child{max-width:400px}
+.scenes-rang .cadre{height:clamp(180px,17vw,230px);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--tile-bg)}
+.scenes-rang canvas{width:100%;height:100%;display:block}
+.scenes-rang figcaption{margin-top:7px;font-size:var(--t-s);color:var(--muted)}
+blockquote.phrase{margin:0;max-width:62ch;padding:14px 18px;border-left:3px solid var(--line);font-size:var(--t-m);line-height:1.55;color:var(--muted)}
+
 /* ---------- PAGES INTÉRIEURES ---------- */
-.page-head{padding:150px 0 54px;position:relative;overflow:hidden}
-.fil{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-bottom:22px}
+.page-head{padding:128px 0 44px;position:relative;overflow:hidden}
+.fil{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:var(--t-s);color:var(--muted);margin-bottom:22px}
 .fil a:hover{color:var(--accent-t)}
 .fil i{opacity:.5;font-style:normal}
-.page-head h1{font-size:clamp(40px,6vw,84px);max-width:17ch}
-.page-head .lead{font-size:clamp(17px,1.5vw,20px);max-width:60ch;color:var(--muted);margin:24px 0 0}
+.page-head h1{font-size:var(--h1);max-width:17ch}
+.page-head .lead{font-size:var(--t-chapo);max-width:60ch;color:var(--muted);margin:24px 0 0}
 .page-head.avec-image .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
 .page-head.avec-image .figure{margin:0}
-.page-head.avec-image .figure img{aspect-ratio:4/3}
+.page-head.avec-image .figure img{aspect-ratio:3/2}
+/* les pages de la rubrique : du texte, souligné pour la page où l'on est (pas de gélules) */
 .sous-nav{position:sticky;top:var(--nav-h);z-index:20;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--sous-bg)}
 .sous-nav .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
 .sous-nav .wrap::-webkit-scrollbar{display:none}
-.sous-nav a{padding:15px 15px 12px;font-size:14px;margin-bottom:0}
+.sous-nav a{padding:15px 15px 12px;font-weight:600;font-size:var(--t-s);color:var(--muted);border-bottom:3px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
+.sous-nav a:hover{color:var(--fg)}
+.sous-nav a[aria-current]{color:var(--fg);border-bottom-color:var(--accent)}
 
 .intro{padding:clamp(40px,5vw,64px) 0 0}
-.intro .prose > p:not(.boutons):not(.av-note){font-size:clamp(18px,1.6vw,21px);max-width:64ch}
+.intro .prose > p:not(.boutons):not(.av-note){font-size:var(--t-chapo);max-width:60ch}
 .intro .prose > :last-child{margin-bottom:0}
+.intro .prose > .defs:last-child{border-bottom:0}   /* le filet de la première partie suit : pas de double trait */
 .blocs{padding:clamp(28px,4vw,48px) 0 0}
 .bloc{display:grid;grid-template-columns:.75fr 1.75fr;gap:48px;padding:46px 0 34px;border-top:1px solid var(--line)}
-.bloc > h2{font-size:clamp(26px,2.7vw,38px);line-height:1.1;position:sticky;top:150px;align-self:start}
+.bloc > h2{font-size:var(--h2b);line-height:1.1;position:sticky;top:150px;align-self:start}
 .pleine{padding:clamp(48px,6vw,84px) 0 0}
 .pleine .sec-head{margin-bottom:28px}
-.pleine .sec-head h2{font-size:clamp(30px,3.6vw,48px);max-width:24ch}
+.pleine .sec-head h2{font-size:var(--h2b);max-width:24ch}
 .prose > :first-child{margin-top:0}
 /* Règles limitées aux enfants directs : les composants placés dans une page gardent leur propre style. */
-.prose > p{margin:0 0 1.1em;max-width:70ch}
-.prose > h3{font-size:24px;margin:1.5em 0 .5em}
-.prose > ul,.prose > ol{margin:0 0 1.1em;padding-left:22px;max-width:70ch}
+.prose > p{margin:0 0 1.1em;max-width:62ch}
+.prose > h3{margin:1.5em 0 .5em}
+.prose > ul,.prose > ol{margin:0 0 1.1em;padding-left:22px;max-width:62ch}
 .prose > ul > li,.prose > ol > li{margin:.35em 0}
 .prose > ul > li::marker,.prose > ol > li::marker{color:var(--accent-t)}
-.prose > p:not(.boutons) a,.prose > ul a,.prose > ol a,.prose td a,.encart a,.pratique a,.step p a{color:var(--accent-t);border-bottom:1px solid color-mix(in srgb,var(--accent) 50%,transparent);transition:border-color .2s}
-.prose > p:not(.boutons) a:hover,.prose > ul a:hover,.prose > ol a:hover,.prose td a:hover,.encart a:hover,.pratique a:hover,.step p a:hover{border-color:var(--accent)}
+.prose > p:not(.boutons) a,.prose > ul a,.prose > ol a,.prose td a,.defs a,.encart a,.pratique a,.step p a{color:var(--accent-t);border-bottom:1px solid color-mix(in srgb,var(--accent) 50%,transparent);transition:border-color .2s}
+.prose > p:not(.boutons) a:hover,.prose > ul a:hover,.prose > ol a:hover,.prose td a:hover,.defs a:hover,.encart a:hover,.pratique a:hover,.step p a:hover{border-color:var(--accent)}
 .prose strong{font-weight:700}
-.encart{padding:22px 26px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--bg2);margin:6px 0 1.4em;max-width:70ch}
+.encart{padding:22px 26px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--bg2);margin:6px 0 1.4em;max-width:62ch}
 .encart p{margin:0 0 .6em} .encart p:last-child{margin:0}
-.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:6px 0 1.4em}
-.carte{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);display:flex;flex-direction:column;gap:8px;transition:border-color .25s}
-.carte h3{font-size:23px;margin:0}
-.carte p{margin:0;color:var(--muted);font-size:15px;max-width:none}
-a.carte:hover{border-color:var(--accent)}
-.carte .plus{margin-top:auto;padding-top:14px;color:var(--accent-t);font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
-.carte.photo{padding:0;overflow:hidden}
+/* « :::cartes » : un nom et une phrase sous un filet. Seules les cartes à photo (les pôles) sont des boîtes. */
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 40px;margin:6px 0 1.4em}
+.carte{padding:16px 0 22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.carte h3{font-size:20px;margin:0;transition:color .2s}
+.carte p{margin:0;color:var(--muted);font-size:var(--t-m);max-width:none}
+a.carte:hover h3{color:var(--accent-t)}
+.carte .plus{margin-top:auto;padding-top:14px;color:var(--accent-t);font-weight:600;font-size:var(--t-s)}
+/* vue d'ensemble des pôles : une ligne par pôle, séparées par un filet, sans carte */
+.cartes.larges{grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--line)}
+.cartes.larges .carte.photo{flex-direction:row;align-items:flex-start;gap:28px;padding:24px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;overflow:visible}
+.cartes.larges a.carte.photo:hover{border-color:var(--line)}
+.cartes.larges .carte.photo img,.cartes.larges .carte.photo video{flex:0 0 240px;width:240px;aspect-ratio:3/2;border-radius:var(--radius)}
+.cartes.larges .carte.photo > div{padding:0}
+.cartes.larges .carte .plus{margin-top:0;padding-top:4px}
+.famille{margin:0;font-size:var(--t-s);font-weight:600;color:var(--muted);padding:20px 0 8px}
+.cartes.larges .famille:not(:first-child){border-top:1px solid var(--line)}
+.poles-liste .famille:not(:first-child){border-top:1px solid var(--line)}
+.carte.photo{padding:0;gap:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);transition:border-color .25s}
+a.carte.photo:hover{border-color:var(--accent)}
 .carte.photo img,.carte.photo video{aspect-ratio:16/10;object-fit:cover;width:100%}
 .carte.photo > div{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.cartes.larges{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.carte.photo .meta{margin:0}
 .table-wrap{overflow-x:auto;margin:6px 0 1.4em}
-table{width:100%;border-collapse:collapse;font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:var(--t-m)}
 th,td{padding:13px 14px 13px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-thead th{font-size:13px;color:var(--muted);font-weight:600}
+thead th{font-size:var(--t-s);color:var(--muted);font-weight:600}
 table.tarifs th:not(:first-child){text-align:right;padding-right:0;padding-left:14px}
 table.tarifs td:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:0;padding-left:14px}
 table.tarifs{max-width:980px}
-table.tarifs tr.groupe td{padding-top:30px;font-family:var(--f-title);font-size:21px;border-bottom-color:var(--accent)}
-.news{display:grid;gap:0;margin:0 0 1.2em}
-.news article{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:22px 0;border-top:1px solid var(--line)}
-.news time{color:var(--accent-t);font-weight:600;font-size:14px;padding-top:4px}
-.news h3{font-size:23px;margin:0 0 6px}
-.news p{margin:0;color:var(--muted);font-size:15.5px;max-width:64ch}
+table.tarifs td,table.tarifs th{padding-top:11px;padding-bottom:11px;line-height:20px}   /* ligne d'au moins 42 px */
+/* ==texte== dans un texte : un passage à vérifier, surligné en jaune pour qu'on ne l'oublie pas */
+mark.a-verifier{background:#ffe45c;color:#1a1400;padding:.05em .3em;border-radius:3px}
+table.tarifs tr.groupe td{padding-top:30px;font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:-.015em;font-size:20px;border-bottom-color:var(--accent)}
+/* actualités : la date, si on la connaît, au-dessus du titre */
+.news{margin:0 0 1.2em;border-bottom:1px solid var(--line);max-width:860px}
+.news article{padding:20px 0 22px;border-top:1px solid var(--line)}
+.news time{display:block;color:var(--accent-t);font-weight:600;font-size:var(--t-s);margin-bottom:6px}
+.news span:empty{display:none}
+.news h3{font-size:22px;margin:0 0 6px}
+.news p{margin:0;color:var(--muted);font-size:var(--t-m);max-width:62ch}
 /* fin de page : deux liens, sans encadré */
-.appel{margin:clamp(56px,7vw,96px) 0 0;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 44px;font-size:17px}
-.appel a{color:var(--accent-t);border-bottom:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
-.appel a:hover{border-color:var(--accent)}
+.appel{margin-top:clamp(56px,7vw,96px);padding-top:26px;border-top:1px solid var(--line)}
+/* bas de page : la page précédente et la suivante de la rubrique (comme dans le style 2), puis les deux liens utiles */
+.suite{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:clamp(36px,4.5vw,60px);padding-top:24px;border-top:1px solid var(--line)}
+.suite a{display:flex;flex-direction:column;gap:6px;font-family:var(--f-title);font-weight:var(--w-title-s);font-size:clamp(19px,1.7vw,23px);line-height:1.2;letter-spacing:-.018em;transition:color .2s}
+.suite a span{font-family:var(--f-body);font-size:var(--t-s);letter-spacing:0;color:var(--muted)}
+.suite .apres{grid-column:2;align-items:flex-end;text-align:right}
+.suite a:hover,.suite a:focus-visible{color:var(--accent-t)}
+.suite + .appel{margin-top:34px;padding-top:0;border-top:0}
+.evitement{position:absolute;left:-999px;top:10px;z-index:200;padding:10px 16px;border-radius:8px;background:#0b1b34;color:#fff;font-weight:600}
+.evitement:focus{left:10px}
 form.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
-form.contact label{display:flex;flex-direction:column;gap:7px;font-size:13.5px;font-weight:600;color:var(--muted)}
+form.contact label{display:flex;flex-direction:column;gap:7px;font-size:var(--t-s);font-weight:600;color:var(--muted)}
 form.contact .large{grid-column:1/-1}
 form.contact input,form.contact select,form.contact textarea{font:inherit;font-size:16px;font-weight:400;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius-s);padding:13px 15px;width:100%}
 form.contact textarea{min-height:150px;resize:vertical}
@@ -348,7 +365,7 @@ form.contact input:focus,form.contact select:focus,form.contact textarea:focus{o
 @media (min-width:1402px){.nav .tons{display:inline-flex}}
 .choix-couleur,.couleurs{display:inline-flex;align-items:center;gap:12px}
 .tons[hidden],.couleurs[hidden]{display:none!important}   /* une seule couleur proposée : rien à choisir */
-/* le choix du style par son nom, dans le pied de page et le menu mobile (la barre du bas est plus loin : « BARRE DU BAS ») */
+/* le choix du mode par son nom, dans le pied de page et le menu mobile (la barre du bas est plus loin : « BARRE DU BAS ») */
 .styles{display:inline-flex;gap:14px}
 .styles button{font-size:inherit;color:var(--muted);padding:2px 0;border-bottom:1.5px solid transparent;transition:color .2s}
 .styles button:hover{color:var(--fg)}
@@ -357,22 +374,23 @@ form.contact input:focus,form.contact select:focus,form.contact textarea:focus{o
 .legal .choix-couleur{flex-wrap:wrap;gap:10px 12px}
 .legal .couleurs{padding-left:20px;margin-left:8px;border-left:1px solid var(--line)}
 .choix-couleur .tons button{width:18px;height:18px}
-.mobile .choix-couleur{margin-top:30px;color:var(--muted);font-size:14px}
+.mobile .choix-couleur{margin-top:30px;color:var(--muted);font-size:var(--t-s)}
 .mobile .choix-couleur .tons{gap:14px} .mobile .choix-couleur .tons button{width:24px;height:24px}
 
-/* ---------- PIED DE PAGE ---------- */
-footer{border-top:1px solid var(--line);padding:64px 0 120px;margin-top:clamp(64px,8vw,110px)}
+/* ---------- PIED DE PAGE : qui nous sommes, où nous trouver, comment nous écrire ---------- */
+footer{border-top:1px solid var(--line);padding:56px 0 120px;margin-top:clamp(64px,8vw,110px)}
 .accueil footer{margin-top:0}
-footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
-footer h5{margin:0 0 14px;font-size:13px;color:var(--muted);font-weight:600}
-footer a,footer p{display:block;margin:0 0 8px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+footer h5{margin:0 0 14px;font-size:var(--t-s);color:var(--muted);font-weight:600}
+footer a,footer p{display:block;margin:0 0 8px;font-size:var(--t-m)}
 footer a:hover{color:var(--accent-t)}
-.tutelles{margin-top:14px !important;font-size:13.5px !important;color:var(--muted)}
-.legal{margin-top:48px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:13px}
-.legal a{display:inline;font-size:13px;margin:0 0 0 18px}
+.tutelles{margin-top:14px !important;font-size:var(--t-s) !important;color:var(--muted)}
+.legal{margin-top:44px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:var(--t-s)}
+.legal a{display:inline;font-size:var(--t-s);margin:0 0 0 18px}
 
-/* ---------- BARRE DU BAS : choix du style par son nom, puis bouton des notes de relecture ----------
-   Les styles n'y figurent que si donnees/site.txt dit « choix-du-style: oui » ; le bouton « À valider » disparaît de la version publiée. */
+/* ---------- BARRE DU BAS : choix de la version par son nom, puis bouton des notes de relecture ----------
+   Provisoire : elle n'existe que le temps de comparer les versions (« choix-du-style: oui » dans donnees/site.txt) ;
+   le bouton « À valider » disparaît de la version publiée. */
 .switch{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;display:flex;padding:5px;border-radius:999px;max-width:calc(100vw - 12px);overflow-x:auto;scrollbar-width:none;
   background:#1b1b1b;box-shadow:0 6px 24px rgba(0,0,0,.3);color:#fff;font-size:13.5px}
 .switch[hidden]{display:none}
@@ -383,35 +401,28 @@ footer a:hover{color:var(--accent-t)}
 .switch b{font-weight:500;font-size:12px;opacity:.6;padding:0 6px 0 12px;align-self:center;white-space:nowrap}
 .switch .sep{width:1px;background:rgba(255,255,255,.2);margin:6px 4px}
 .switch [hidden]{display:none}
-/* une pastille devant chaque nom donne la teinte de fond du style */
+/* une pastille devant chaque nom donne la teinte de fond de la version */
 .switch [data-mode-set]::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;vertical-align:-1px;background:#0b1b34;box-shadow:0 0 0 1px rgba(128,128,128,.7)}
-.switch [data-mode-set="clair"]::before{background:#f6f5f0}
+.switch [data-mode-set="clair"]::before{background:#fff}
 .switch [data-s2]::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;vertical-align:-1px;background:#fff;box-shadow:0 0 0 1px rgba(128,128,128,.7)}
 .switch [data-s2="sombre"]::before{background:#171c30}
-.switch [data-mode-set="contraste"]::before{background:linear-gradient(90deg,#000 50%,#fff 50%);border-radius:0}
 .av-note{display:none}
-body.av .av-note{display:block;margin:0 0 1.1em;padding:10px 14px;border:1.5px dashed var(--p-corail);border-radius:10px;color:var(--p-corail);font-size:14px;max-width:70ch}
+body.av .av-note{display:block;margin:0 0 1.1em;padding:10px 14px;border:1.5px dashed var(--p-corail);border-radius:10px;color:var(--p-corail);font-size:var(--t-s);max-width:62ch}
 body.av .av-note::before{content:"À valider · ";font-weight:700}
 
 /* ---------- MODE CLAIR ----------
    Même charte, autre répartition. Sur fond marine la couleur éclaire le texte ; sur fond clair elle le rendrait pâle.
-   Ici la page est beige, l'encre marine, les cartes blanches. La couleur d'accent a trois emplois et pas un de plus :
-   une bande pâle qui ouvre chaque page et l'appel qui la ferme ; les petits éléments (boutons, onglet actif, pastilles,
-   traits, numéros, italique des titres) ; les gouttes des schémas. Le pied de page marine fait contrepoids. */
+   Ici la page est blanche, l'encre marine, les cartes des pôles gris très clair. La couleur d'accent a trois emplois et pas un
+   de plus : une bande pâle qui ouvre chaque page ; les petits éléments (boutons, onglet actif, numéros, liens) ;
+   les gouttes des schémas. Le pied de page marine fait contrepoids. */
 [data-mode="clair"]{
   color-scheme:light;
-  --bg:#f6f5f0; --bg2:#fff; --panel:#fbfaf7; --tile-bg:#fff;
+  --bg:#fff; --bg2:#f4f6f9; --panel:#fff; --tile-bg:#f4f6f9;   /* page blanche (25/11/2026) : le crème sous de grands titres à empattements était devenu un cliché */
   --fg:#0b1b34; --muted:#56627a; --line:rgba(11,27,52,.13);
   --p-sable:#ddd5c3; --k4:var(--fg); --accent-t:#0a7d54; --accent-d:#0f9a68;   /* la couleur d'accent assombrie : petit texte (contraste 4,5:1), grand titre (3:1) */
   --c-wall:rgba(11,27,52,.78); --c-fluid:rgba(11,27,52,.06); --c-uv:#7a52f4; --c-brass:#f29d00; --c-halo:.25; --c-a:#7c879b; --c-cell2:#7c879b;
-  --grad-a:#fff; --grad-b:#f6f7f3; --grad-c:#eceee8;
-  --nav-bg:#f6f5f0; --sous-bg:#f6f5f0; --tile-fade:rgba(255,255,255,.97); --note-bg:rgba(255,255,255,.78);
-  --ombre:0 1px 2px rgba(11,27,52,.04),0 16px 32px -24px rgba(11,27,52,.25);
-  /* les teintes de la charte diluées dans le blanc : fonds des tuiles, des étapes et des cartes */
-  --t-accent:color-mix(in srgb,var(--accent) 20%,#fff);   /* la teinte pâle de l'accent : assez franche pour se détacher du beige */
-  /* fonds des tuiles et des étapes : blancs. Des aplats de couleur ont été essayés (quatre teintes, puis une seule) et écartés :
-     trop de couleur pâle noyait la page. Pour y revenir : color-mix(in srgb,var(--p-orange) 17%,#fff), etc. */
-  --t1:#fff; --t2:#fff; --t3:#fff; --t4:#fff;
+  --nav-bg:#fff; --sous-bg:#fff;
+  --t-accent:color-mix(in srgb,var(--accent) 20%,#fff);   /* la teinte pâle de l'accent : assez franche pour se détacher du blanc */
 }
 [data-mode="clair"][data-ton="jaune"]{--accent-t:#a05d00;--accent-d:#c47600}
 [data-mode="clair"][data-ton="orange"]{--accent-t:#bd4418;--accent-d:#d9512a}
@@ -420,176 +431,118 @@ body.av .av-note::before{content:"À valider · ";font-weight:700}
 [data-mode="clair"] .nav .l-sombre{display:none}
 [data-mode="clair"] .nav .l-clair{display:block}
 /* les liens du texte : encre marine, soulignés de couleur */
-[data-mode="clair"] .step p a,[data-mode="clair"] .prose > p:not(.boutons) a,[data-mode="clair"] .prose > ul a,[data-mode="clair"] .prose > ol a,[data-mode="clair"] .prose td a,[data-mode="clair"] .encart a,[data-mode="clair"] .pratique a{
+[data-mode="clair"] :is(.step p,.prose > p:not(.boutons),.prose > ul,.prose > ol,.prose td,.defs,.encart,.pratique,.renvois,.appel) a{
   color:inherit;border-bottom:1.5px solid var(--accent);transition:background .2s}
-[data-mode="clair"] .prose > p:not(.boutons) a:hover,[data-mode="clair"] .prose > ul a:hover,[data-mode="clair"] .prose > ol a:hover,[data-mode="clair"] .prose td a:hover,[data-mode="clair"] .encart a:hover,[data-mode="clair"] .pratique a:hover{
+[data-mode="clair"] :is(.prose > p:not(.boutons),.prose > ul,.prose > ol,.prose td,.defs,.encart,.pratique,.renvois,.appel) a:hover{
   background:color-mix(in srgb,var(--accent) 22%,transparent)}
-/* les surfaces : cartes blanches, filet fin, ombre légère */
-/* les tuiles de l'accueil : des cartes blanches */
-[data-mode="clair"] .tile{--tb:var(--t4);background:var(--tb)}
-[data-mode="clair"] .tile:nth-child(4n+1){--tb:var(--t1)} [data-mode="clair"] .tile:nth-child(4n+2){--tb:var(--t2)} [data-mode="clair"] .tile:nth-child(4n+3){--tb:var(--t3)}
-[data-mode="clair"] .tile::after{background:linear-gradient(transparent 50%,var(--tb) 86%)}
-[data-mode="clair"] .card .glyph{opacity:.55}
-[data-mode="clair"] .card.is-center .glyph{opacity:1}
 /* chaque page s'ouvre sur une bande pâle de la couleur d'accent : le bandeau d'accueil comme l'en-tête des pages */
 [data-mode="clair"] :is(.hero,.page-head){background:var(--t-accent)}
-[data-mode="clair"] .hero{padding-bottom:clamp(40px,5vw,72px)}
-[data-mode="clair"] .hero .stage{border-color:transparent;background:#fff}
-[data-mode="clair"] .scene-fig .cadre{background:#fff}
+[data-mode="clair"] :is(.scene-fig,.scenes-rang) .cadre{background:#fff}
 [data-mode="clair"] .sous-nav{border-top:0}
-/* les photos sans filet ; les tuiles et les cartes se soulèvent au survol */
-[data-mode="clair"] :is(.figure,.room-media,.gallery .ph,.team-photo){border-color:transparent}
-/* le rythme de l'accueil : les pôles sur une bande blanche ; la photo de Paris garde un bord net, sans voile clair */
-[data-mode="clair"] .accueil #equipements{background:#fff;padding-top:clamp(56px,7vw,104px);margin-bottom:clamp(64px,9vw,128px)}
-/* les chiffres : encre marine, un trait de couleur au-dessus */
-[data-mode="clair"] .stat b{color:var(--fg)}
-[data-mode="clair"] .stat{position:relative}
-[data-mode="clair"] .stat::before{content:"";position:absolute;left:0;top:-2px;width:46px;height:3px;border-radius:2px;background:var(--fg)}
-[data-mode="clair"] .stat::before{background:var(--r4)} [data-mode="clair"] .stat:nth-child(1)::before{background:var(--r1)} [data-mode="clair"] .stat:nth-child(2)::before{background:var(--r2)} [data-mode="clair"] .stat:nth-child(3)::before{background:var(--r3)}
-/* les étapes : cartes blanches, numéro dans la couleur d'accent assombrie */
-[data-mode="clair"] .step{background:var(--t4)}
-[data-mode="clair"] .step::before,[data-mode="clair"] .step:nth-child(n)::before{color:var(--accent-d)}
-[data-mode="clair"] .step:nth-child(4n+1){background:var(--t1)} [data-mode="clair"] .step:nth-child(4n+2){background:var(--t2)} [data-mode="clair"] .step:nth-child(4n+3){background:var(--t3)}
-[data-mode="clair"] .appel a{color:inherit;border-bottom:1.5px solid var(--accent)}
 /* le pied de page reste marine : il ancre la page et garde le logo blanc */
 [data-mode="clair"] footer{--fg:#f4efe5;--muted:#a6b2c3;--line:rgba(244,239,229,.14);--accent-t:var(--accent);background:#0b1b34;color:var(--fg);border-top:0}
 [data-mode="clair"] .paris{--accent-t:var(--accent);--accent-d:var(--accent);margin-top:clamp(40px,6vw,88px)}
-[data-mode="clair"] .paris::after{background:linear-gradient(180deg,transparent 38%,rgba(6,12,24,.8))}   /* sur la photo, le mot en italique garde la couleur vive */
+[data-mode="clair"] .paris::after{background:linear-gradient(180deg,transparent 38%,rgba(6,12,24,.8))}
 [data-mode="clair"] body.av .av-note{color:#bd4418;border-color:#bd4418}
-
-/* ---------- STYLE « CONTRASTE » ----------
-   Inspiré du site de NVIDIA : bandes noires et blanches en alternance, titres gras sans empattement,
-   angles droits, boutons rectangulaires, onglets soulignés. Les couleurs d'accent restent celles de la charte IPGG.
-   Les jetons de base sont ceux des bandes claires ; les bandes sombres (liste ci-dessous) les redéfinissent pour
-   tout ce qu'elles contiennent. Les schémas animés sont toujours sur fond noir. */
-[data-mode="contraste"]{
-  color-scheme:light;
-  --bg:#fff; --bg2:#f3f3f3; --panel:#111; --tile-bg:#151515;
-  --fg:#111; --muted:#5c5c5c; --line:rgba(0,0,0,.15);
-  --accent-t:#0a7d54; --accent-ink:#000;
-  --f-title:var(--f-body); --radius:0px; --radius-s:0px; --radius-g:0px;
-  --c-wall:rgba(255,255,255,.62); --c-fluid:rgba(255,255,255,.06); --c-fg:#fff; --c-muted:#a3a3a3; --c-bg:#151515;
-  --grad-a:#222; --grad-b:#121212; --grad-c:#080808;
-  --nav-bg:#000; --sous-bg:#fff; --tile-fade:rgba(12,12,12,.95); --note-bg:rgba(0,0,0,.6);
-}
-[data-mode="contraste"][data-ton="jaune"]{--accent-t:#a05d00}
-[data-mode="contraste"][data-ton="orange"]{--accent-t:#bd4418}
-[data-mode="contraste"][data-ton="bleu"]{--accent-t:#1568ad}
-/* les bandes sombres */
-[data-mode="contraste"] :is(.nav,.mobile,.hero,.page-head,.accueil #savoir-faire,.accueil #prestations,footer){
-  --bg:#000; --bg2:#1a1a1a; --fg:#fff; --muted:#a3a3a3; --line:rgba(255,255,255,.18); --accent-t:var(--accent);
-  background:var(--bg); color:var(--fg)}
-[data-mode="contraste"] .nav{border-color:var(--line)}
-[data-mode="contraste"] .mobile{background:var(--panel)}
-[data-mode="contraste"] footer{margin-top:0;border-top:0}
-[data-mode="contraste"] .hero .wrap{display:block}
-/* les bandes grises */
-[data-mode="contraste"] .accueil :is(#images,#equipements,#citer){background:var(--bg2)}
-/* le rythme : chaque section est une bande, avec sa marge en haut et en bas */
-[data-mode="contraste"] .sec,[data-mode="contraste"] .sec.serre{padding:clamp(56px,7vw,104px) 0}
-[data-mode="contraste"] .accueil #chiffres{padding:clamp(36px,5vw,64px) 0}
-[data-mode="contraste"] .paris{margin-top:0}
-[data-mode="contraste"] .paris::after{background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.82))}
-/* la typographie : Manrope gras partout, plus de serif ni d'italique */
-[data-mode="contraste"] :is(h1,h2,h3,h4){font-weight:700;letter-spacing:-.028em;line-height:1.1}
-[data-mode="contraste"] :is(.stat b,.faits b,.avatar,.mobile summary,.mobile > a.direct,.team.grand .person b,table.tarifs tr.groupe td){font-weight:700;letter-spacing:-.02em}
-[data-mode="contraste"] :is(.hero h1 em,.page-head h1 em,.paris h2 em){font-style:normal}
-[data-mode="contraste"] .hero h1{font-size:clamp(40px,5.2vw,78px);font-weight:800;max-width:9.6em}
-[data-mode="contraste"] .page-head h1{font-size:clamp(34px,4.4vw,62px);font-weight:800;max-width:18ch}
-[data-mode="contraste"] .sec-head h2{font-size:clamp(30px,3.6vw,48px);max-width:20ch}
-[data-mode="contraste"] .pleine .sec-head h2{font-size:clamp(26px,3vw,40px)}
-[data-mode="contraste"] .paris h2{font-size:clamp(32px,4.2vw,58px)}
-[data-mode="contraste"] :is(.cite h2,.appel h2){font-size:clamp(26px,3vw,40px)}
-[data-mode="contraste"] .room h3{font-size:clamp(26px,2.6vw,36px)}
-[data-mode="contraste"] .bloc > h2{font-size:clamp(22px,2.2vw,30px)}
-[data-mode="contraste"] .mega-intro h3{font-size:28px}
-[data-mode="contraste"] .tile h3{font-size:21px} [data-mode="contraste"] .tile:first-child h3{font-size:36px}
-[data-mode="contraste"] .card h3{font-size:27px}
-[data-mode="contraste"] :is(.step h3,.carte h3,.news h3,.prose > h3){font-size:20px}
-[data-mode="contraste"] .detail h4{font-size:24px}
-[data-mode="contraste"] .stat b{font-size:clamp(36px,4.4vw,60px);font-weight:800;color:var(--fg)}
-[data-mode="contraste"] .faits b{font-size:32px}
-[data-mode="contraste"] .mobile summary,[data-mode="contraste"] .mobile > a.direct{font-size:21px}
-[data-mode="contraste"] .label{font-weight:700}
-[data-mode="contraste"] blockquote.phrase{font-style:normal;font-weight:500;font-size:clamp(18px,1.7vw,23px);line-height:1.45;padding-left:22px;border-left:4px solid var(--accent)}
-/* les formes : angles droits */
-[data-mode="contraste"] :is(.btn,.tabs button,.sous-nav a,.meta span,.tutelles span,.media-note,.pastille,.tile .n,figcaption,.avatar,.tons button,.cascade-ui .arrows button,.cascade-ui .dots button,.av-note){border-radius:0}
-[data-mode="contraste"] .btn{border-width:2px;font-weight:700;padding:12px 22px}
-[data-mode="contraste"] .nav-cta .btn{padding:9px 16px}
-/* l'accueil : le schéma des gouttes occupe la droite du bandeau, le titre est à gauche */
-[data-mode="contraste"] .hero{position:relative;isolation:isolate;overflow:hidden;text-align:left;padding:calc(var(--nav-h) + clamp(64px,9vw,128px)) 0 clamp(80px,10vw,150px)}
-[data-mode="contraste"] .hero .lead{margin:22px 0 32px}
-[data-mode="contraste"] .hero .ctas{justify-content:flex-start}
-[data-mode="contraste"] .hero .stage{position:absolute;inset:var(--nav-h) 0 0 47%;height:auto;margin:0;border:0;z-index:-1;background:#000}
-[data-mode="contraste"] .hero .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0,rgba(0,0,0,.5) 14%,transparent 30%)}
-[data-mode="contraste"] .hero .media-note{z-index:1}
-[data-mode="contraste"] .page-head{padding:calc(var(--nav-h) + 56px) 0 52px}
-/* les tuiles et les cartes : aplats sans filet, un trait de couleur au survol */
-[data-mode="contraste"] .tiles{gap:10px}
-[data-mode="contraste"] .tile{border:0;border-bottom:3px solid transparent}
-[data-mode="contraste"] .tile:hover{border-bottom-color:var(--accent)}
-[data-mode="contraste"] .stats{border-top:0}
-[data-mode="contraste"] :is(.carte,.person,.step){border:0}
-[data-mode="contraste"] .step{padding-top:26px}
-[data-mode="contraste"] .step::before{font-style:normal;font-weight:800;font-size:44px;color:var(--fg);margin-bottom:22px}
-[data-mode="contraste"] a.carte{border-bottom:3px solid transparent}
-[data-mode="contraste"] a.carte:hover{border-bottom-color:var(--accent);transform:none}
-[data-mode="contraste"] a.person:hover{transform:none;box-shadow:inset 0 -3px 0 var(--accent)}
-[data-mode="contraste"] .encart{border:0}
-[data-mode="contraste"] .accueil :is(#equipements,#citer) :is(.carte,.person,.step,.encart){background:var(--bg)}
-/* les liens du texte : couleur d'accent, soulignés au survol */
-[data-mode="contraste"] :is(.prose > p:not(.boutons),.prose > ul,.prose > ol,.prose td,.encart,.pratique) a{font-weight:600;border-bottom-color:transparent}
-[data-mode="contraste"] :is(.prose > p:not(.boutons),.prose > ul,.prose > ol,.prose td,.encart,.pratique) a:hover{border-bottom-color:currentColor}
-[data-mode="contraste"] body.av .av-note{color:#bd4418;border-color:#bd4418}
-@media (max-width:900px){
-  [data-mode="contraste"] .hero{padding-bottom:0}
-  [data-mode="contraste"] .hero .stage{position:relative;inset:auto;height:240px;margin-top:44px}
-  [data-mode="contraste"] .hero .stage::after{display:none}
-}
 
 /* ---------- ÉCRANS ÉTROITS ---------- */
 /* seuils de la barre du haut, mesurés par outils/video/mesure-barre.mjs */
-@media (max-width:1309px){.nav-cta .btn:not(.solid){display:none}}
+@media (max-width:1309px){.nav-cta .lien-cta{display:none}}
 @media (max-width:1204px){
   .menu{display:none}
   .burger{display:block;margin-left:0}
   .nav-cta{margin-left:auto}
 }
 @media (max-width:1080px){
-  .stats{grid-template-columns:repeat(3,1fr)}
-  .tiles{grid-template-columns:repeat(2,1fr)}
-  .room,.room.on,.cite,.detail-item,.bloc,.page-head.avec-image .wrap,.hero .wrap{grid-template-columns:1fr;gap:24px}
-  .room-media img,.room-media video{aspect-ratio:16/10}
+  .bloc,.page-head.avec-image .wrap,.hero .wrap{grid-template-columns:1fr;gap:24px}
   .bloc > h2{position:static}
   .bloc{padding:36px 0 20px}
-  .detail .actions{flex-direction:row;flex-wrap:wrap}
+  .formules article,.team.grand .person{grid-template-columns:1fr;gap:8px}
+  .team.grand .person b{grid-row:auto}
   footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  /* les pôles : plus de photo à droite, chaque ligne porte la sienne */
+  .poles,.duo{grid-template-columns:1fr}
+  .poles-vue{display:none}
+  .poles-liste{border-bottom:0}
+  .poles-liste .famille:not(:first-child){border-top:0}
+  .poles-liste a{grid-template-columns:1fr;border-top:0;padding:0 0 30px}
+  .poles-liste img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);margin-bottom:12px}
+  .poles-liste .nom{grid-row:auto}
+  .poles-liste .combien{grid-column:auto}
+  .duo .figure img{aspect-ratio:16/10}
+}
+@media (min-width:681px) and (max-width:1080px){
+  .cartes.larges .carte.photo img,.cartes.larges .carte.photo video{flex-basis:180px;width:180px}
 }
 @media (max-width:680px){
   body{font-size:16px}
   .nav-cta{display:none}
   .burger{margin-left:auto}
-  .switch{max-width:calc(100vw - 12px);overflow-x:auto;font-size:12.5px;bottom:10px}
+  .switch{font-size:12.5px;bottom:10px}
   .switch b{padding:0 2px 0 8px;font-size:11px}
   .switch button,.switch a{padding:8px 9px}
   .switch [data-mode-set]::before{margin-right:5px;width:8px;height:8px}
   .nav .bar{gap:12px}
   .brand .logo{height:46px}
   .brand .t2{font-size:11px;padding-left:10px}
-  table{font-size:14.5px}
-  thead th{font-size:12px}
-  .page-head{padding:120px 0 40px}
+  .page-head{padding:104px 0 30px}
+  .page-head.avec-image .figure img{aspect-ratio:2/1}   /* le bandeau ne doit pas remplir tout le premier écran */
+  .page-head .lead{margin-top:16px}
   .hero{padding-top:120px}
-  .stats,.faits,.faits:has(> :nth-child(4):last-child){grid-template-columns:1fr 1fr}
-  .eq,form.contact{grid-template-columns:1fr}
-  .tiles{grid-template-columns:1fr;grid-auto-rows:330px}
-  .tile:first-child,.tile:nth-child(n+4){grid-column:auto;grid-row:auto}
-  .tile:first-child .cv{inset:0 0 136px 0} .tile:first-child h3{font-size:26px}
-  .cascade{height:420px}
-  .news article{grid-template-columns:1fr;gap:6px}
+  .faits,.eq,form.contact,.duo .team,.prose > .pratique{grid-template-columns:1fr}
+  .step{grid-template-columns:32px minmax(0,1fr)}
+  .step p{grid-column:2}
   footer .cols{grid-template-columns:1fr}
   .legal a{margin:0 18px 0 0}
+  th,td{padding-right:10px}
+  table.tarifs thead th{white-space:normal}
+  table.tarifs th:not(:first-child),table.tarifs td:not(:first-child){padding-left:8px}
+  /* les petits schémas défilent de côté au lieu de s'empiler : le texte de la page reste à portée de pouce */
+  .scenes-rang:has(figure + figure){display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}
+  .scenes-rang:has(figure + figure)::-webkit-scrollbar{display:none}
+  .scenes-rang:has(figure + figure) figure{flex:0 0 80%;scroll-snap-align:start}
+  /* accueil : les six pôles en lignes compactes, vignette à gauche */
+  .poles-liste a{grid-template-columns:96px minmax(0,1fr);gap:3px 14px;align-items:start;padding:0 0 20px}
+  .poles-liste img{grid-row:1 / span 3;width:96px;aspect-ratio:1/1;margin:2px 0 0}
+  .poles-liste .nom,.poles-liste .quoi,.poles-liste .combien{grid-column:2}
+  .poles-liste .nom{font-size:19px}
+  .poles-liste .quoi{font-size:var(--t-s)}
+  /* vue d'ensemble des équipements : même présentation compacte, une ligne par pôle */
+  .cartes.larges{grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--line)}
+  .cartes.larges .carte.photo{flex-direction:row;align-items:flex-start;gap:14px;padding:16px 0 18px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;overflow:visible}
+  .cartes.larges .carte.photo img,.cartes.larges .carte.photo video{flex:0 0 96px;width:96px;aspect-ratio:1/1;border-radius:var(--radius);margin-top:2px}
+  .cartes.larges .carte.photo > div{padding:0;gap:3px}
+  .cartes.larges .carte.photo h3{font-size:19px}
+  .cartes.larges .carte.photo p{font-size:var(--t-s)}
+  .cartes.larges .carte.photo .meta{display:none}   /* la salle est rappelée sur la page du pôle */
+  .cartes.larges .famille:not(:first-child){border-top:0}
+  .cartes.larges .carte .plus{padding-top:2px;font-weight:400;color:var(--muted)}
+  footer .cols a{display:inline-block;padding:5px 0}
+  .defs > div{grid-template-columns:1fr}
+  .suite a{font-size:17px}
 }
 @media (max-width:380px){.brand .t2{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{.nav,.switch,.sous-nav,.mobile{display:none!important}body{background:#fff;color:#000}}
+
+/* ── Socle du 25/11/2026 ── */
+/* tableau de trois colonnes ou plus : sur téléphone, une ligne devient un bloc, chaque cellule rappelle sa colonne */
+@media (max-width:680px){
+  table.empile,table.empile tbody,table.empile tr,table.empile td{display:block}
+  table.empile thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.empile tr{padding:11px 0 12px;border-bottom:1px solid var(--line)}
+  table.empile tbody tr:first-child{border-top:1px solid var(--line)}
+  table.empile td{border:0;padding:0}
+  table.empile td:first-child{font-weight:650;margin-bottom:2px}
+  table.empile td[data-t]::before{content:attr(data-t) " : ";color:var(--muted);font-size:var(--t-s)}
+  table.empile td:empty{display:none}
+}
+@media (min-width:681px){table.empile td.idem{visibility:hidden}
+  table.capacites th:nth-child(1){width:24%}table.capacites th:nth-child(2){width:21%}table.capacites th:nth-child(3){width:22%}}   /* colonnes tenues : pas de nom coupé en deux */
+/* la ligne « Par besoin » de l'accueil */
+.renvois.besoins{gap:10px 30px;align-items:baseline}
+.renvois.besoins span{color:var(--muted);font-size:var(--t-m)}
+@media (max-width:680px){.renvois.besoins span{flex-basis:100%}}
